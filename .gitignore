@@ -1,0 +1,123 @@
+# chalkline-oracle .gitignore
+# created this properly after Kenji's laptop incident — never again
+# last touched: sometime in Q1, idk, the git log lies
+
+# --- secrets / keys / env ---
+.env
+.env.local
+.env.production
+.env.staging
+.env.development
+.env.*.local
+*.env
+# yes there are THREE .env files in this repo. no i don't know who made the third one. # TODO: ask Renata
+secrets.json
+secrets.local.json
+config/secrets.yml
+config/local.yml
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.vault_token
+vault_creds.json
+# stripe, twilio, docusign keys — all hardcoded in some legacy file somewhere, JIRA-8827
+docusign_creds.json
+twilio_config.local.js
+
+# --- node / js ---
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+out/
+.cache/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- compiled / artifacts ---
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+*.class
+*.jar
+# 별로 안 좋아하지만 어쩔 수 없어 — build artifacts are what they are
+target/
+bin/
+obj/
+
+# --- database / lien waiver data dumps — DO NOT COMMIT THESE ---
+*.sql
+*.dump
+*.sqlite
+*.sqlite3
+data/exports/
+data/staging_dump_*
+# CR-2291: Priya found a 2GB sqlite file in git history, we are not doing that again
+waiver_snapshots/
+lien_archive_local/
+
+# --- logs ---
+logs/
+*.log
+*.log.*
+npm-debug.log
+
+# --- OS garbage ---
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# --- editors ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.sublime-project
+.sublime-workspace
+*.iml
+.project
+.classpath
+# не трогай .editorconfig — там важные настройки
+
+# --- misc stuff i keep forgetting ---
+coverage/
+.nyc_output/
+*.lcov
+.terraform/
+*.tfstate
+*.tfstate.backup
+tmp/
+temp/
+scratch/
+# TODO: delete scratch/ entirely, blocked since March 14, ask Dmitri
+*.bak
+*.orig
